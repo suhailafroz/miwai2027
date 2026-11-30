@@ -403,3 +403,6 @@ body{background:#071323!important;color:var(--ink)!important;font-family:system-
  .offcanvas-backdrop{z-index:1200!important;}
  body.mobile-menu-open .chat-launch,body.mobile-menu-open .chat-panel,body.mobile-menu-open .back-top{visibility:hidden!important;pointer-events:none!important;}
 }
+
+/* Committee grouping */
+.committee-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.committee-main-grid .committee-web-card{grid-column:1/-1}.committee-role{font-size:1.05rem;color:#65ddff;margin:1.15rem 0 .55rem;padding-top:.85rem;border-top:1px solid rgba(101,221,255,.22)}.committee-main-grid li{overflow-wrap:anywhere}@media(max-width:767px){.committee-main-grid{grid-template-columns:minmax(0,1fr)}}
