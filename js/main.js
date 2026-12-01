@@ -57,17 +57,17 @@ window.addEventListener('scroll',syncFloatingControls,{passive:true});syncFloati
 
 
 (()=>{
- const canvas=document.getElementById('neuronCanvas'), host=document.getElementById('ambientRest');
+ function setupNeurons(canvas,host,isHero){
  if(!canvas||!host)return;
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let nodes=[],w=0,h=0,raf=0;
  const resize=()=>{
-   w=window.innerWidth;h=window.innerHeight;
+   w=isHero?host.clientWidth:window.innerWidth;h=isHero?host.clientHeight:window.innerHeight;
    const dpr=Math.min(devicePixelRatio||1,1.5);
    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-   const n=Math.min(420,Math.max(115,Math.round(w*h/10500)));
-   nodes=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*1.35,vy:(Math.random()-.5)*1.35,r:1.5+Math.random()*1.8}));
+   const n=Math.min(145,Math.max(30,Math.round(w*h/16500)));
+   nodes=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*1.35,vy:(Math.random()-.5)*1.35,r:1.2+Math.random()*1.3}));
  };
  function draw(){
    ctx.clearRect(0,0,w,h);const cell=125, grid=new Map();
@@ -77,16 +77,19 @@ window.addEventListener('scroll',syncFloatingControls,{passive:true});syncFloati
      for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
        const nearby=grid.get((cx+dx)+','+(cy+dy))||[];
        for(const j of nearby){if(j<=i)continue;const q=nodes[j],dist=Math.hypot(p.x-q.x,p.y-q.y);
-         if(dist<115){ctx.strokeStyle=`rgba(111,217,255,${.43*(1-dist/115)})`;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+         if(dist<105){ctx.strokeStyle=`rgba(${isHero?"224,250,172":"85,124,55"},${.48*(1-dist/105)})`;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
        }
      }
-     ctx.fillStyle='rgba(140,224,255,.78)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+     ctx.fillStyle=isHero?'rgba(225,249,177,.85)':'rgba(85,124,55,.72)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
    });
    if(!reduce)raf=requestAnimationFrame(draw);
  }
  const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);resize();draw()});ro.observe(host);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{cancelAnimationFrame(raf);draw()}});
+}
+setupNeurons(document.getElementById('neuronCanvas'),document.getElementById('ambientRest'),false);
+setupNeurons(document.getElementById('heroNeuronCanvas'),document.getElementById('home'),true);
 })();
 
 // Reveal cards from below once, with no layout shift or overlapping.
@@ -102,7 +105,7 @@ document.getElementById('contactForm')?.addEventListener('submit',e=>{
  document.getElementById('contactStatus').textContent='Your email application should open with the message prepared. Please send it there to complete submission.';
 });
 const chatPanel=document.getElementById('chatPanel'),chatMessages=document.getElementById('chatMessages'),chatOptions=document.getElementById('chatOptions');
-const chatTopics={"Conference dates": {"answer": "16–18 September 2027, CVR College of Engineering, Hyderabad. See the detailed CFP schedule.", "link": "#dates"}, "Paper submission": {"answer": "Original AI research is invited. The conference-specific portal and guidelines are to be announced.", "link": "#submission"}, "Research tracks": {"answer": "12 tracks cover AI foundations, generative AI, agentic AI, reasoning, vision, NLP, trustworthy AI, systems, robotics, healthcare, industry and sustainability.", "link": "#tracks"}, "Keynote speakers": {"answer": "Confirmed keynote speakers are Leland McInnes (Tutte Institute for Mathematics and Computing, Canada), Salabh Bhatnagar and Swagatam Das. Other invitations are in progress.", "link": "#speakers"}, "Publication": {"answer": "Springer LNAI proceedings approval is stated in the conference document. Publication remains subject to acceptance and publisher final approval; indexing is not guaranteed.", "link": "#publication"}, "Industry and startup collaboration": {"answer": "Special tracks, research partnerships, industry participation, startup showcases, workshops and sponsorship proposals are invited.", "link": "#collaboration"}, "Registration": {"answer": "See the CFP schedule for the author registration deadline. Fees and registration portal are not specified in the new conference document.", "link": "#dates"}, "Contact organisers": {"answer": "Contact Raghava M at raghava.m@cvr.ac.in or use the enquiry form.", "link": "#contact"}};
+const chatTopics={"Conference dates": {"answer": "16–18 September 2027, CVR College of Engineering, Hyderabad. See the detailed CFP schedule.", "link": "#dates"}, "Paper submission": {"answer": "Original AI research is invited. The conference-specific portal and guidelines are to be announced.", "link": "#submission"}, "Research tracks": {"answer": "12 tracks cover AI foundations, generative AI, agentic AI, reasoning, vision, NLP, trustworthy AI, systems, robotics, healthcare, industry and sustainability.", "link": "#tracks"}, "Keynote speakers": {"answer": "Confirmed keynote speakers are Leland McInnes (Tutte Institute for Mathematics and Computing, Canada), Salabh Bhatnagar and Swagatam Das. Other invitations are in progress.", "link": "#speakers"}, "Publication": {"answer": "Springer LNAI proceedings are proposed; Springer approval is awaited. Publication remains subject to acceptance and publisher final approval; indexing is not guaranteed.", "link": "#publication"}, "Industry and startup collaboration": {"answer": "Special tracks, research partnerships, industry participation, startup showcases, workshops and sponsorship proposals are invited.", "link": "#collaboration"}, "Registration": {"answer": "See the CFP schedule for the author registration deadline. Fees and registration portal are not specified in the new conference document.", "link": "#dates"}, "Contact organisers": {"answer": "Contact Raghava M at raghava.m@cvr.ac.in or use the enquiry form.", "link": "#contact"}};
 function chatShowOptions(){chatOptions.replaceChildren();Object.keys(chatTopics).forEach(topic=>{const b=document.createElement('button');b.type='button';b.textContent=topic;b.addEventListener('click',()=>{const entry=chatTopics[topic];const question=document.createElement('div');
 question.className='chat-bubble question';
 question.textContent=topic;
@@ -121,3 +124,7 @@ const search=document.getElementById("trackSearch");search.addEventListener("inp
 
 // Keep the mobile drawer outside the fixed navbar stacking context.
 (()=>{const drawer=document.getElementById('nav');const toggle=document.querySelector('.navbar-toggler');const anchor=document.createComment('desktop navigation position');drawer.before(anchor);const mobile=matchMedia('(max-width:1399.98px)');function place(){const instance=bootstrap.Offcanvas.getInstance(drawer);if(drawer.classList.contains('show')||drawer.classList.contains('showing')){drawer.addEventListener('hidden.bs.offcanvas',place,{once:true});instance?.hide();return;}if(mobile.matches){document.body.append(drawer);}else{anchor.after(drawer);}}drawer.addEventListener('show.bs.offcanvas',()=>{document.body.classList.add('mobile-menu-open');toggle.setAttribute('aria-expanded','true');});drawer.addEventListener('hidden.bs.offcanvas',()=>{document.body.classList.remove('mobile-menu-open');toggle.setAttribute('aria-expanded','false');});drawer.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{if(mobile.matches)bootstrap.Offcanvas.getInstance(drawer)?.hide();}));toggle.setAttribute('aria-expanded','false');mobile.addEventListener('change',place);place();})();
+
+
+// Keep the icon visible from first paint and synchronize its accessible state.
+(()=>{const button=document.getElementById('chatLaunch'),panel=document.getElementById('chatPanel');new MutationObserver(()=>button.setAttribute('aria-expanded',String(panel.classList.contains('open')))).observe(panel,{attributes:true,attributeFilter:['class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){panel.classList.remove('open');button.focus()}})})();

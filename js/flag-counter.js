@@ -1,5 +1,5 @@
 // MIWAI 2027 live visitor counter.
-const flagCounterConfig = { imageUrl: "https://s05.flagcounter.com/count/bHwY/bg_102840/txt_FFFFFF/border_31516D/columns_2/maxflags_30/viewers_0/labels_1/pageviews_1/flags_1/percent_0/", statisticsUrl: "https://info.flagcounter.com/bHwY" };
+const flagCounterConfig = { imageUrl: "https://s05.flagcounter.com/count/bHwY/bg_F3F8E8/txt_30452B/border_B9CE9E/columns_2/maxflags_30/viewers_0/labels_1/pageviews_1/flags_1/percent_0/", statisticsUrl: "https://info.flagcounter.com/bHwY" };
 (function () {
   const status = document.getElementById('flagCounterStatus');
   const img = document.getElementById('flagCounterImage');

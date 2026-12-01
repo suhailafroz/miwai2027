@@ -406,3 +406,132 @@ body{background:#071323!important;color:var(--ink)!important;font-family:system-
 
 /* Committee grouping */
 .committee-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.committee-main-grid .committee-web-card{grid-column:1/-1}.committee-role{font-size:1.05rem;color:#65ddff;margin:1.15rem 0 .55rem;padding-top:.85rem;border-top:1px solid rgba(101,221,255,.22)}.committee-main-grid li{overflow-wrap:anywhere}@media(max-width:767px){.committee-main-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* December academic blue palette — lighter surfaces, consistent contrast. */
+:root{--bg:#244563;--panel:#315879;--line:#6485a1;--cyan:#9aeaff;--muted:#d1e3f2;--purple:#f6d28a}
+body{background:#244563!important;color:#f5faff!important}
+#postHeroContent{background:linear-gradient(135deg,#294d6e,#254561 55%,#305575)!important}
+.neo-section:nth-of-type(even){background:#385c782e!important}
+.neo-section{border-bottom-color:#91b2ce35}
+.neo-card,.card-ai{background:linear-gradient(145deg,#3c6383f5,#2d506ff5)!important;border-color:#6485a1!important;box-shadow:0 8px 22px #122d4529}
+.neo-section p,.neo-section li,.card-ai p,.card-ai li{color:#e1edf8!important}
+.neo-section h2,.neo-section h3{color:#fff!important}
+.neo-kicker,.small-label,.neo-section a:not(.btn),.committee-role,.collaboration-card summary{color:#a0edff!important}
+.navbar{background:#234c70f5!important;border-bottom-color:#eac47b}
+body>#nav.offcanvas-xxl{background:#234c70!important}
+.footer{background:#234461!important;color:#e1edf8}
+.stat-strip{background:#6485a1;border-color:#6485a1}.stat-strip div{background:#365d7e;color:#e1edf8}.stat-strip b{color:#a0edff}
+.schedule{background:#315879}.schedule th{background:#416b8d;color:#d0f5ff}.schedule tr:nth-child(even){background:#3a6080}.schedule td,.schedule th{border-color:#6485a1}
+.note,.pill{background:#365c7d!important;color:#f2f8ff!important;border-color:#87a8c3}
+.neo-section .form-control,.track-search{background:#284b69!important;color:#fff!important;border-color:#87a8c3!important}.neo-section .form-control::placeholder{color:#c4d9eb!important}
+.flag-item{background:#365b7b;border-color:#6485a1;color:#f4faff}
+.chat-panel{background:#315879}.chat-head{background:#416d91}.chat-bubble{background:#416888;color:#fff}.chat-options button{background:#315879;color:#fff}.chat-bubble.question{background:#236887}
+#home .hero-publisher-logos{flex-wrap:wrap;max-width:100%;position:relative;gap:8px}
+.publisher-asterisk{font-size:1.35rem;color:#ffe0a0;font-weight:800;align-self:flex-start}
+.publisher-note{display:block;flex-basis:100%;font-size:.82rem;font-weight:600;color:#ffe0a0;text-align:right}
+#home .publisher-note{text-shadow:0 2px 5px #000}
+#publication .publisher-note{text-align:left}
+#publication .publication-logos{align-items:center}
+#publication .publication-logos img{width:230px;max-width:100%;height:100px;object-fit:contain}
+#gallery .cvr-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gallery .photo-tile{height:clamp(190px,22vw,280px);min-height:0;background:#365b7b}
+#gallery .photo-tile img{background:#365b7b}
+@media(max-width:767px){#gallery .cvr-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#home .publisher-note{text-align:left}}
+@media(max-width:480px){#gallery .cvr-gallery{grid-template-columns:1fr}}
+
+/* Warm ivory and burnt-orange academic theme */
+:root{--bg:#fff4e5;--panel:#fffaf2;--line:#e2b88e;--cyan:#a64715;--muted:#765742;--purple:#b75b23}
+body{background:#fff4e5!important;color:#39271e!important}
+#postHeroContent{background:linear-gradient(135deg,#fff4e5,#f9e5ce 55%,#fff5e9)!important}
+.neo-section:nth-of-type(even){background:#f2d6b644!important}.neo-section{border-bottom-color:#d9b18b80}
+.neo-card,.card-ai{background:linear-gradient(145deg,#fffdf8f7,#fff0def5)!important;border-color:#dfb58c!important;box-shadow:0 8px 22px #92552b16;color:#39271e!important}
+.neo-section p,.neo-section li,.card-ai p,.card-ai li{color:#594034!important}
+.neo-section h2,.neo-section h3,.neo-section h4{color:#603016!important}
+.neo-kicker,.small-label,.neo-section a:not(.btn),.committee-role,.collaboration-card summary{color:#a64715!important}
+.navbar{background:#713718f7!important;border-bottom-color:#e6a45c}.navbar .nav-link{color:#fff4e5!important}.navbar .nav-link:hover{color:#ffd19b!important}
+body>#nav.offcanvas-xxl{background:#713718!important;color:#fff4e5}body>#nav .nav-link:hover,body>#nav .nav-link:focus-visible{background:#944d26;color:#fff1d6!important}
+.footer{background:#713718!important;color:#fff4e5!important}.footer a{color:#ffe5c5}
+.stat-strip{background:#dfb58c;border-color:#dfb58c}.stat-strip div{background:#fff4e5;color:#594034}.stat-strip b{color:#a64715}
+.schedule{background:#fffaf2}.schedule th{background:#f0c79e;color:#603016}.schedule tr:nth-child(even){background:#fae7d2}.schedule td,.schedule th{border-color:#dfb58c;color:#594034}
+.note,.pill{background:#f8e0c5!important;color:#633516!important;border-color:#dba575!important}
+.neo-section .form-control,.track-search{background:#fffdf8!important;color:#39271e!important;border-color:#dba575!important}.neo-section .form-control::placeholder,.track-search::placeholder{color:#80634f!important}
+.flag-item{background:#fff4e5!important;border-color:#dfb58c!important;color:#594034!important}
+.chat-panel{background:#fffaf2!important;color:#39271e;border-color:#dba575}.chat-head{background:#713718!important;color:#fff4e5}.chat-bubble{background:#f8e0c5!important;color:#39271e!important}.chat-options button{background:#fff4e5!important;color:#713718!important;border-color:#dba575}.chat-options button:hover{background:#f0c79e!important}.chat-bubble.question{background:#a64715!important;color:white!important}.chat-options{border-color:#dfb58c}
+.btn-glow,.back-top,.chat-launch{background:linear-gradient(120deg,#f6bc79,#e99448)!important;color:#48220d!important;box-shadow:0 5px 18px #a6471533}.neo-section .btn-outline-light{color:#8b3c12;border-color:#b66a35}.neo-section .btn-outline-light:hover{background:#f0c79e;color:#603016}
+#publication .publisher-note{color:#a64715}.committee-role{border-color:#dfb58c}.status.confirmed{background:#d9efdf;color:#245b36}.status:not(.confirmed){background:#f6dfb8;color:#75440e}
+#gallery .photo-tile,#gallery .photo-tile img{background:#f4d9bc}.photo-tile strong,.photo-tile span{color:#fff}
+#neuronCanvas{opacity:.46!important}
+#home h1{background:linear-gradient(110deg,#fff 25%,#ffe1b7 65%,#ffb75e);background-clip:text;color:transparent}
+#home h2{font-size:clamp(1.65rem,3.1vw,2.85rem);line-height:1.16;font-weight:700;color:#fff;max-width:100%}
+#home .hero-photo-shade{background:linear-gradient(90deg,rgba(43,23,12,.76),rgba(43,23,12,.28) 80%),linear-gradient(0deg,rgba(43,23,12,.45),transparent 60%)!important}
+#home .eyebrow{background:#633516bb;border-color:#f6bc79;color:#ffe1b7}#home .landmark-label{background:#48220ddd}
+@media(max-width:767px){#home h2{font-size:clamp(1.55rem,5.2vw,2.15rem)}#home .hero-photo-shade{background:linear-gradient(90deg,rgba(43,23,12,.78),rgba(43,23,12,.48))!important}}
+@media(hover:hover){#postHeroContent :is(.neo-card,.card-ai,.flag-item,.publication-logos img):hover{border-color:#d47b36!important;box-shadow:0 0 0 1px #e8a15b,0 8px 22px #c86a2933,0 18px 34px #71371838!important}#postHeroContent .stat-strip div:hover{box-shadow:inset 0 0 18px #e8a15b55!important}}
+
+/* Warm alternating sections and banner-safe assistant */
+#home #heroNeuronCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.62}
+#home .hero-layout{position:relative;z-index:3}
+#home .hero-chat-launch{border:1px solid #ffd6a6;border-radius:50px;white-space:nowrap}
+body.banner-in-view #chatLaunch{display:none!important}
+body.mobile-menu-open #heroChatLaunch{visibility:hidden!important}
+#chatPanel{max-height:min(560px,calc(100dvh - 110px));width:min(360px,calc(100vw - 28px));left:14px}
+#postHeroContent{background:#fff4e5!important}
+#postHeroContent > section.warm-ivory{position:relative;z-index:1;background:rgba(255,250,242,.32)!important;border-bottom:1px solid #e6c5a5}
+#postHeroContent > section.warm-peach{position:relative;z-index:1;background:rgba(235,167,105,.23)!important;border-bottom:1px solid #e6c5a5}
+#postHeroContent > section.warm-peach :is(.neo-card,.card-ai){background:linear-gradient(145deg,#fffaf2,#fff1df)!important;border-color:#d9a575!important}
+#postHeroContent > section.warm-ivory :is(.neo-card,.card-ai){background:linear-gradient(145deg,#fffdf8,#fff5e8)!important}
+#neuronCanvas{opacity:.60!important}
+@media(prefers-reduced-motion:reduce){#home #heroNeuronCanvas,#neuronCanvas{opacity:.3!important}}
+
+/* Pistachio / ivory theme, including the standalone campus gallery. */
+:root{--bg:#f3f8e8;--panel:#fffef6;--line:#b9ce9e;--cyan:#3e682e;--muted:#53634b;--purple:#638b42}
+body{background:#f3f8e8!important;color:#293b25!important}
+#postHeroContent{background:#f3f8e8!important}
+#postHeroContent > section.warm-ivory{background:rgba(255,254,246,.45)!important;border-bottom-color:#c8d8b4}
+#postHeroContent > section.warm-peach{background:rgba(179,207,137,.29)!important;border-bottom-color:#c8d8b4}
+#postHeroContent > section.warm-ivory :is(.neo-card,.card-ai),#postHeroContent > section.warm-peach :is(.neo-card,.card-ai){background:linear-gradient(145deg,#fffef8,#edf5df)!important;border-color:#b9ce9e!important;color:#293b25!important;box-shadow:0 8px 22px #42642a16}
+#postHeroContent :is(h2,h3,h4,.section-title){color:#304d29!important}
+#postHeroContent :is(p,li,.section-sub){color:#46583e!important}
+#postHeroContent :is(.neo-kicker,.small-label,.committee-role,.collaboration-card summary,a:not(.btn)){color:#3e682e!important}
+#gallery .photo-tile,#gallery .photo-tile img{background:#dce9c7!important}
+#gallery .photo-tile strong{color:#fff!important;background:#233b24e8;padding:5px 10px;border-radius:6px;max-width:calc(100% - 24px)}
+.navbar,.footer,body>#nav.offcanvas-xxl{background:#35532f!important;color:#f5faeb!important}.navbar{border-bottom-color:#a7c77d}.navbar .nav-link,.footer a{color:#f5faeb!important}.navbar .nav-link:hover{color:#d8f2a7!important}body>#nav .nav-link:hover,body>#nav .nav-link:focus-visible{background:#496b3d;color:#f5faeb!important}
+.stat-strip{background:#b9ce9e;border-color:#b9ce9e}.stat-strip div{background:#f3f8e8;color:#46583e}.stat-strip b{color:#3e682e}
+.schedule{background:#fffef6}.schedule th{background:#d4e5ba;color:#304d29}.schedule tr:nth-child(even){background:#e8f0d9}.schedule td,.schedule th{border-color:#b9ce9e;color:#46583e}
+.note,.pill{background:#e1edcf!important;color:#304d29!important;border-color:#b9ce9e}.neo-section .form-control,.track-search{background:#fffef8!important;color:#293b25!important;border-color:#a7bf8a!important}.neo-section .form-control::placeholder,.track-search::placeholder{color:#65745b!important}
+.flag-item{background:#f3f8e8!important;border-color:#b9ce9e!important;color:#46583e!important}.committee-role{border-color:#b9ce9e}
+.btn-glow,.back-top,.chat-launch{background:linear-gradient(125deg,#e0f0b8,#a9cc79)!important;color:#263e20!important;box-shadow:0 5px 18px #35532f33}.neo-section .btn-outline-light{color:#35532f;border-color:#638b42}.neo-section .btn-outline-light:hover{background:#d4e5ba;color:#304d29}
+.chat-panel{background:#fffef6!important;color:#293b25;border-color:#a7bf8a}.chat-head{background:#35532f!important;color:#f5faeb}.chat-bubble{background:#e5efd5!important;color:#293b25!important}.chat-options button{background:#f3f8e8!important;color:#35532f!important;border-color:#a7bf8a}.chat-options button:hover{background:#d4e5ba!important}.chat-bubble.question{background:#426b35!important;color:white!important}.chat-options{border-color:#b9ce9e;overflow-y:auto;flex-shrink:1}.chat-messages{min-height:80px;flex:1 1 auto}.chat-head{flex-shrink:0}
+#home h1{background:linear-gradient(110deg,#fff 25%,#e9f7cf 65%,#b9db85);background-clip:text;color:transparent}#home .hero-edition,#home .publisher-note{color:#e2f5b8}#home .hero-photo-shade{background:linear-gradient(90deg,rgba(21,39,19,.78),rgba(21,39,19,.30) 80%),linear-gradient(0deg,rgba(21,39,19,.48),transparent 60%)!important}#home .eyebrow{background:#304d29bb;border-color:#b9db85;color:#e9f7cf}#home .landmark-label{background:#263e20dd}
+#speakers .speaker-portrait{border-color:#a7bf8a;background:#e8f0d9;box-shadow:0 0 0 5px #a7bf8a33}
+@media(hover:hover){#postHeroContent :is(.neo-card,.card-ai,.flag-item,.publication-logos img):hover{border-color:#80a45a!important;box-shadow:0 0 0 1px #a9cc79,0 8px 22px #638b4238,0 18px 34px #35532f40!important}#postHeroContent .stat-strip div:hover{box-shadow:inset 0 0 18px #a9cc7955!important}}
+/* Floating robot icon, reserved space in hero to prevent action overlap. */
+#chatLaunch,body.banner-in-view #chatLaunch{display:grid!important;place-items:center;width:64px;height:64px;padding:8px!important;border-radius:50%;border:2px solid #f7ffdf;left:18px!important;bottom:18px!important;box-shadow:0 0 0 5px #a9cc7940,0 8px 25px #233b2455!important;z-index:1100!important}
+#chatLaunch img{display:block;width:44px;height:44px}#chatLaunch:hover{box-shadow:0 0 0 7px #a9cc7966,0 10px 28px #233b2466!important}#chatLaunch:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#chatPanel{bottom:94px!important;left:14px;z-index:1101!important;max-height:min(560px,calc(100dvh - 110px))}
+#home{padding-bottom:100px!important}#home .hero-layout{margin-bottom:0}
+body.mobile-menu-open #chatLaunch,body.mobile-menu-open #chatPanel{visibility:hidden!important;pointer-events:none!important}
+@media(max-width:767px){#home .hero-photo-shade{background:linear-gradient(90deg,rgba(21,39,19,.80),rgba(21,39,19,.48))!important}#chatLaunch,body.banner-in-view #chatLaunch{width:56px;height:56px;left:12px!important;bottom:12px!important}#chatLaunch img{width:38px;height:38px}#chatPanel{bottom:78px!important}#home{padding-bottom:94px!important}}
+
+/* Refined botanical academic palette: sage, ivory and restrained brass. */
+:root{--bg:#f4f7ed;--panel:#fffdf7;--line:#c5d3b4;--cyan:#365d39;--muted:#52634d;--purple:#876322}
+body,#postHeroContent{background:#f4f7ed!important;color:#293e2c!important}
+#postHeroContent > section.warm-ivory{background:linear-gradient(120deg,#fffdf5b8,#f1f6e4a8)!important;border-bottom-color:#c9d7b9}
+#postHeroContent > section.warm-peach{background:linear-gradient(120deg,#dce9c9b8,#eaf1dca8)!important;border-bottom-color:#c9d7b9}
+#postHeroContent > section.warm-ivory :is(.neo-card,.card-ai){background:linear-gradient(145deg,#fffef9,#f7faef)!important;border-color:#c5d3b4!important}
+#postHeroContent > section.warm-peach :is(.neo-card,.card-ai){background:linear-gradient(145deg,#fffdf7,#edf4e2)!important;border-color:#b7cba4!important}
+#postHeroContent :is(h2,h3,h4,.section-title){color:#294b34!important}
+#postHeroContent :is(.neo-kicker,.small-label,.committee-role,.collaboration-card summary){color:#466b40!important}
+#postHeroContent .neo-kicker{letter-spacing:.12em}
+.navbar,body>#nav.offcanvas-xxl{background:#294b38!important;border-color:#c9b478}
+#postHeroContent .footer{background:linear-gradient(120deg,#254332,#36583d)!important;border-top:3px solid #c9b478!important;padding-top:34px;padding-bottom:28px;color:#f7faee!important}
+#postHeroContent .footer :is(p,span,small,a,li,h2,h3,h4){color:#f7faee!important}
+#postHeroContent .footer .footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding-bottom:20px;margin-bottom:18px;border-bottom:1px solid #e5edce40}
+#postHeroContent .footer .footer-nav a{font-weight:500;text-decoration:none}
+#postHeroContent .footer .footer-nav a:hover,#postHeroContent .footer .footer-nav a:focus-visible{color:#f4d99a!important;text-decoration:underline;text-underline-offset:4px}
+#postHeroContent .footer p{margin:0;font-size:.92rem;letter-spacing:.025em}
+#participation .flags-wrap{margin-top:1.25rem!important}
+#participation .flag-item{background:#fffdf7!important;border-color:#c5d3b4!important;color:#344c34!important;box-shadow:0 3px 10px #294b3410}
+#participation .flag-item span{color:#344c34!important}
+.btn-glow,.back-top,.chat-launch{background:linear-gradient(125deg,#e6f1c9,#b7d38c)!important;color:#263e20!important}
+@media(hover:hover){#postHeroContent :is(.neo-card,.card-ai,.flag-item):hover{border-color:#91aa72!important;box-shadow:0 0 0 1px #b2c78e,0 10px 24px #36583d30,0 18px 38px #294b3429!important}}
