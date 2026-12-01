@@ -77,10 +77,10 @@ window.addEventListener('scroll',syncFloatingControls,{passive:true});syncFloati
      for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
        const nearby=grid.get((cx+dx)+','+(cy+dy))||[];
        for(const j of nearby){if(j<=i)continue;const q=nodes[j],dist=Math.hypot(p.x-q.x,p.y-q.y);
-         if(dist<105){ctx.strokeStyle=`rgba(${isHero?"224,250,172":"85,124,55"},${.48*(1-dist/105)})`;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+         if(dist<105){ctx.strokeStyle=`rgba(${isHero?"216,234,250":"91,119,147"},${.48*(1-dist/105)})`;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
        }
      }
-     ctx.fillStyle=isHero?'rgba(225,249,177,.85)':'rgba(85,124,55,.72)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+     ctx.fillStyle=isHero?'rgba(216,234,250,.85)':'rgba(91,119,147,.72)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
    });
    if(!reduce)raf=requestAnimationFrame(draw);
