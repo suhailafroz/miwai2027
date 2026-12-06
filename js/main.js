@@ -110,7 +110,7 @@ function chatShowOptions(){chatOptions.replaceChildren();Object.keys(chatTopics)
 question.className='chat-bubble question';
 question.textContent=topic;
 chatMessages.appendChild(question);
-const msg=document.createElement('div');msg.className='chat-bubble answer';msg.textContent=entry.answer+' ';const a=document.createElement('a');a.href=entry.link;a.textContent='View details';a.onclick=()=>{chatPanel.classList.remove('open')};msg.appendChild(a);chatMessages.appendChild(msg);chatMessages.scrollTop=chatMessages.scrollHeight;});chatOptions.appendChild(b)})}
+const msg=document.createElement('div');msg.className='chat-bubble answer';const approval='Springer approval is awaited.';const pos=entry.answer.indexOf(approval);if(pos>=0){msg.append(document.createTextNode(entry.answer.slice(0,pos)));const mark=document.createElement('strong');mark.className='approval-highlight';mark.textContent=approval;msg.append(mark,document.createTextNode(entry.answer.slice(pos+approval.length)+' '));}else{msg.textContent=entry.answer+' ';}const a=document.createElement('a');a.href=entry.link;a.textContent='View details';a.onclick=()=>{chatPanel.classList.remove('open')};msg.appendChild(a);chatMessages.appendChild(msg);chatMessages.scrollTop=chatMessages.scrollHeight;});chatOptions.appendChild(b)})}
 document.getElementById('chatLaunch')?.addEventListener('click',()=>{chatPanel.classList.toggle('open');if(chatPanel.classList.contains('open'))chatShowOptions()});
 document.getElementById('chatClose')?.addEventListener('click',()=>chatPanel.classList.remove('open'));
 
