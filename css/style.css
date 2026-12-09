@@ -643,3 +643,35 @@ body,#postHeroContent{background:#f1f3f5!important;color:#26323e!important}
 /* Keep the place name inside the initial viewport even when accessibility or short screens require a taller hero. */
 #home > .landmark-label{top:calc(min(100%, 100vh) - 12px);top:calc(min(100%, 100svh) - 12px);bottom:auto!important;transform:translateY(-100%);pointer-events:none}
 @media(max-width:767.98px) and (max-height:720px){#home > .landmark-label{top:calc(var(--nav-height,76px) + 8px);transform:none;right:12px;font-size:.72rem}#home.hero{padding-top:calc(var(--nav-height,76px) + 42px)!important}}
+
+/* Committee and legacy update: stronger text contrast without changing layout. */
+#postHeroContent :is(p,li,.section-sub,.schedule td){color:#263747!important}
+#postHeroContent :is(h2,h3,h4){color:#18334d!important}
+#postHeroContent .footer :is(p,li,h2,h3,h4,a),footer :is(p,li,a,small){color:#f8fafc!important}
+#home :is(h1,.hero-conference-title,.countdown-label,.countdown-unit strong,.countdown-unit span,.landmark-label){color:#fff!important;text-shadow:0 1px 5px #101b29b0}
+#home .publisher-note{color:#ffe29a!important}
+#about .legacy-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin:24px 0;padding:clamp(18px,3vw,30px);border:1px solid #aabccc;background:linear-gradient(120deg,#fff,#e4edf5);border-left:4px solid #b38a42}
+#about .legacy-card p{margin:0}.legacy-download{display:inline-block;padding:12px 18px;border-radius:9px;background:#284761;color:#fff!important;text-decoration:none;font-weight:700}.legacy-download[hidden]{display:none!important}.legacy-download:hover{background:#17344e}.legacy-status{color:#344b60;font-weight:600}
+@media(min-width:1200px){#postHeroContent .neo-section :is(p,li){font-size:clamp(1rem,1.05vw,1.12rem);line-height:1.7}}
+
+/* Final pearl and slate palette: opaque reading surfaces and strong contrast. */
+#postHeroContent{color:#202b39!important;background:#edf1f5!important}
+#postHeroContent > section.warm-ivory{background:linear-gradient(120deg,#fafbfcf5,#edf0f4ed)!important;border-bottom:1px solid #c4ced8}
+#postHeroContent > section.warm-peach{background:linear-gradient(120deg,#dce5edf2,#e9eef4ed)!important;border-bottom:1px solid #bac8d6}
+#postHeroContent > section:is(.warm-ivory,.warm-peach) :is(.neo-card,.card-ai){background:linear-gradient(145deg,#fff,#f6f8fb)!important;border-color:#b5c3d1!important;color:#202b39!important}
+#postHeroContent section :is(p,li,td,figcaption,label,.section-sub,.text-muted,small){color:#202b39!important;opacity:1!important}
+#postHeroContent section :is(h2,h3,h4,h5,.section-title){color:#142d46!important;opacity:1!important}
+#postHeroContent section :is(.neo-kicker,.committee-role){color:#254c70!important;font-weight:750;opacity:1!important}
+#postHeroContent section a:not(.btn):not(.legacy-download){color:#174b76!important}
+#postHeroContent section .legacy-download{color:#fff!important;background:#254766!important}
+#postHeroContent section .approval-highlight,#postHeroContent section .publisher-note{color:#8a430b!important}
+#postHeroContent section .stat-link :is(b,span){color:#20384f!important;opacity:1!important}
+#postHeroContent section .schedule th{background:#d4e0eb!important;color:#142d46!important}
+#postHeroContent section .form-control{background:#fff!important;color:#202b39!important;border-color:#879bad!important}
+#postHeroContent section .form-control::placeholder{color:#526274!important;opacity:1}
+#about .legacy-resources{flex:1 0 100%;border-top:1px solid #bac8d6;padding-top:16px}
+#about .legacy-links{display:flex;flex-wrap:wrap;gap:10px}
+#about .legacy-links a{display:inline-block;padding:9px 14px;border:1px solid #a9bdcf;border-radius:8px;background:#f5f8fc;font-weight:650;text-decoration:none}
+#about .legacy-links a:hover{background:#dce8f4;text-decoration:underline}
+footer.footer{background:#20364c!important;color:#fff!important}footer.footer :is(a,p){color:#f8fafc!important;opacity:1!important}
+@media(min-width:1200px){#postHeroContent section :is(p,li,td){font-size:1.08rem;line-height:1.72;font-weight:450}#postHeroContent section .section-title{font-weight:750}}
