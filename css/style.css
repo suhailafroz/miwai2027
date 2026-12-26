@@ -682,3 +682,20 @@ footer.footer{background:#20364c!important;color:#fff!important}footer.footer :i
 #home .hero-actions .btn{min-height:40px;padding:7px 14px;line-height:1.25;font-size:clamp(.8rem,1.15vw,1.05rem);border-radius:9px}
 #home .hero-copy .mb-4{margin-bottom:12px!important}
 @media(max-width:767.98px){#home .hero-copy .pill{padding:4px 10px;font-size:.8rem}#home .hero-actions .btn{min-height:38px;padding:6px 7px;font-size:clamp(.75rem,2.8vw,.95rem)}#home .hero-copy .mb-4{margin-bottom:7px!important}}
+
+/* Approved publication status and visible page-wide neural network. */
+#postHeroContent > section.warm-ivory{background:linear-gradient(120deg,#fafbfc55,#edf0f455)!important}
+#postHeroContent > section.warm-peach{background:linear-gradient(120deg,#dce5ed88,#e9eef466)!important}
+#postHeroContent #ambientRest{position:fixed!important;inset:0!important;opacity:.95!important;z-index:0!important;pointer-events:none}
+#postHeroContent > section{position:relative;z-index:1}
+#home .publisher-note{color:#baf3ce!important}
+#postHeroContent section .approval-highlight,#postHeroContent section .publisher-note,.approval-highlight{color:#17643b!important}
+.dblp-indexed{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #b5c3d1;border-radius:8px;padding:8px 12px;color:#174b76!important;font-weight:750;text-decoration:none!important;white-space:nowrap;line-height:1.2}
+#home .hero-publisher-logos{max-width:100%;gap:6px}
+#home .hero-publisher-logos img{width:clamp(76px,8vw,130px)}
+#home .dblp-indexed{font-size:clamp(.7rem,1vw,.95rem);min-height:36px;padding:6px 8px}
+@media(max-width:767.98px){#home .hero-publisher-logos img{width:clamp(70px,24vw,110px);height:34px}#home .dblp-indexed{min-height:34px}}
+
+/* Reading progress — attached to fixed navigation */
+#scrollProgressTrack{position:absolute;top:100%;left:0;right:0;height:4px;background:rgba(30,45,60,.22);pointer-events:none;overflow:hidden;z-index:1}
+#scrollProgressFill{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#e8a52c 0%,#ffd36b 55%,#fff0b0 100%);box-shadow:0 0 8px #ffc34d88}

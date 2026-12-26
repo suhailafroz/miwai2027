@@ -85,6 +85,7 @@ window.addEventListener('scroll',syncFloatingControls,{passive:true});syncFloati
    });
    if(!reduce)raf=requestAnimationFrame(draw);
  }
+ resize();draw();
  const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);resize();draw()});ro.observe(host);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{cancelAnimationFrame(raf);draw()}});
 }
@@ -105,12 +106,12 @@ document.getElementById('contactForm')?.addEventListener('submit',e=>{
  document.getElementById('contactStatus').textContent='Your email application should open with the message prepared. Please send it there to complete submission.';
 });
 const chatPanel=document.getElementById('chatPanel'),chatMessages=document.getElementById('chatMessages'),chatOptions=document.getElementById('chatOptions');
-const chatTopics={"Conference dates": {"answer": "16–18 September 2027, CVR College of Engineering, Hyderabad. See the detailed CFP schedule.", "link": "#dates"}, "Paper submission": {"answer": "Original AI research is invited. The conference-specific portal and guidelines are to be announced.", "link": "#submission"}, "Research tracks": {"answer": "12 tracks cover AI foundations, generative AI, agentic AI, reasoning, vision, NLP, trustworthy AI, systems, robotics, healthcare, industry and sustainability.", "link": "#tracks"}, "Keynote speakers": {"answer": "Confirmed keynote speakers are Leland McInnes (Tutte Institute for Mathematics and Computing, Canada), Salabh Bhatnagar and Swagatam Das. Other invitations are in progress.", "link": "#speakers"}, "Publication": {"answer": "Springer LNAI proceedings are proposed; Springer approval is awaited. Publication remains subject to acceptance and publisher final approval; indexing is not guaranteed.", "link": "#publication"}, "Industry and startup collaboration": {"answer": "Special tracks, research partnerships, industry participation, startup showcases, workshops and sponsorship proposals are invited.", "link": "#collaboration"}, "Registration": {"answer": "See the CFP schedule for the author registration deadline. Fees and registration portal are not specified in the new conference document.", "link": "#dates"}, "Contact organisers": {"answer": "Contact Raghava M at raghava.m@cvr.ac.in or use the enquiry form.", "link": "#contact"}};
+const chatTopics={"Conference dates": {"answer": "16–18 September 2027, CVR College of Engineering, Hyderabad. See the detailed CFP schedule.", "link": "#dates"}, "Paper submission": {"answer": "Original AI research is invited. The conference-specific portal and guidelines are to be announced.", "link": "#submission"}, "Research tracks": {"answer": "12 tracks cover AI foundations, generative AI, agentic AI, reasoning, vision, NLP, trustworthy AI, systems, robotics, healthcare, industry and sustainability.", "link": "#tracks"}, "Keynote speakers": {"answer": "Confirmed keynote speakers are Leland McInnes (Tutte Institute for Mathematics and Computing, Canada), Salabh Bhatnagar and Swagatam Das. Other invitations are in progress.", "link": "#speakers"}, "Publication": {"answer": "Springer approved: MIWAI 2027 proceedings will be published in Springer LNAI, subject to acceptance and publication requirements. Publication remains subject to acceptance and publisher final approval; indexing is not guaranteed.", "link": "#publication"}, "Industry and startup collaboration": {"answer": "Special tracks, research partnerships, industry participation, startup showcases, workshops and sponsorship proposals are invited.", "link": "#collaboration"}, "Registration": {"answer": "See the CFP schedule for the author registration deadline. Fees and registration portal are not specified in the new conference document.", "link": "#dates"}, "Contact organisers": {"answer": "Contact Raghava M at raghava.m@cvr.ac.in or use the enquiry form.", "link": "#contact"}};
 function chatShowOptions(){chatOptions.replaceChildren();Object.keys(chatTopics).forEach(topic=>{const b=document.createElement('button');b.type='button';b.textContent=topic;b.addEventListener('click',()=>{const entry=chatTopics[topic];const question=document.createElement('div');
 question.className='chat-bubble question';
 question.textContent=topic;
 chatMessages.appendChild(question);
-const msg=document.createElement('div');msg.className='chat-bubble answer';const approval='Springer approval is awaited.';const pos=entry.answer.indexOf(approval);if(pos>=0){msg.append(document.createTextNode(entry.answer.slice(0,pos)));const mark=document.createElement('strong');mark.className='approval-highlight';mark.textContent=approval;msg.append(mark,document.createTextNode(entry.answer.slice(pos+approval.length)+' '));}else{msg.textContent=entry.answer+' ';}const a=document.createElement('a');a.href=entry.link;a.textContent='View details';a.onclick=()=>{chatPanel.classList.remove('open')};msg.appendChild(a);chatMessages.appendChild(msg);chatMessages.scrollTop=chatMessages.scrollHeight;});chatOptions.appendChild(b)})}
+const msg=document.createElement('div');msg.className='chat-bubble answer';const approval='Springer approved';const pos=entry.answer.indexOf(approval);if(pos>=0){msg.append(document.createTextNode(entry.answer.slice(0,pos)));const mark=document.createElement('strong');mark.className='approval-highlight';mark.textContent=approval;msg.append(mark,document.createTextNode(entry.answer.slice(pos+approval.length)+' '));}else{msg.textContent=entry.answer+' ';}const a=document.createElement('a');a.href=entry.link;a.textContent='View details';a.onclick=()=>{chatPanel.classList.remove('open')};msg.appendChild(a);chatMessages.appendChild(msg);chatMessages.scrollTop=chatMessages.scrollHeight;});chatOptions.appendChild(b)})}
 document.getElementById('chatLaunch')?.addEventListener('click',()=>{chatPanel.classList.toggle('open');if(chatPanel.classList.contains('open'))chatShowOptions()});
 document.getElementById('chatClose')?.addEventListener('click',()=>chatPanel.classList.remove('open'));
 
@@ -128,3 +129,24 @@ const search=document.getElementById("trackSearch");search.addEventListener("inp
 
 // Keep the icon visible from first paint and synchronize its accessible state.
 (()=>{const button=document.getElementById('chatLaunch'),panel=document.getElementById('chatPanel');new MutationObserver(()=>button.setAttribute('aria-expanded',String(panel.classList.contains('open')))).observe(panel,{attributes:true,attributeFilter:['class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){panel.classList.remove('open');button.focus()}})})();
+
+/* Scroll reading progress */
+(function(){
+ const fill=document.getElementById('scrollProgressFill');
+ if(!fill)return;
+ let pending=false;
+ function update(){
+  pending=false;
+  const root=document.scrollingElement||document.documentElement;
+  const max=root.scrollHeight-root.clientHeight;
+  const ratio=max>0?Math.max(0,Math.min(1,root.scrollTop/max)):0;
+  fill.style.transform='scaleX('+ratio+')';
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('load',schedule);
+ window.addEventListener('pageshow',schedule);
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+ update();
+})();
